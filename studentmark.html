@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Marks List</title>
+  <style>
+    table, th, td {
+      border: 1px solid black;
+      border-collapse: collapse;
+      padding: 8px;
+      text-align: center;
+    }
+    button {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Student Marks Table</h2>
+  <table id="studentTable">
+    <tr>
+      <th>Student Name</th>
+      <th>Mark</th>
+    </tr>
+  </table>
+
+  <button id="addBtn">Add Next Student</button>
+
+  <script>
+    const students = ["Ramya", "Saru", "Prateetha", "gopika"];
+    const marks = [90, 85, 80, 95];
+
+    let index = 0;
+    const table = document.getElementById("studentTable");
+    const addBtn = document.getElementById("addBtn");
+
+    addBtn.addEventListener("click", () => {
+      if(index >= students.length) {
+        alert("All students have been added!");
+        return;
+      }
+
+      const newRow = table.insertRow();
+      const nameCell = newRow.insertCell(0);
+      const markCell = newRow.insertCell(1);
+
+      nameCell.textContent = students[index];
+      markCell.textContent = marks[index];
+
+      index++;
+    });
+  </script>
+
+</body>
+</html>
+
+
